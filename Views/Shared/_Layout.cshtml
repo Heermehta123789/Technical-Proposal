@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Proposal_Form</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Proposal_Form.styles.css" asp-append-version="true" />
+ <style>
+        /* * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui;
+            color: #fff;
+            margin: 0;
+            padding: 80px 30px;
+            background-color: #030303;
+        } */
+
+        nav {
+            display: flex;
+           /*  justify-content: center;
+            align-items: center; */
+            gap: 50px;
+            background-color: #030303;
+            padding: 20px 30px;
+        }
+
+            nav a {
+                font-size: 18px;
+                font-weight: 700;
+                text-transform: uppercase;
+                text-decoration: none;
+                color: #fff;
+                padding: 0.4rem 0;
+                transition: color 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            }
+
+                nav a:hover {
+                    color: gold;
+                }
+
+            nav:has(a:hover) a:not(:hover) {
+                opacity: 0.3;
+            }
+ </style>
+</head>
+<body>
+    <header>
+       
+        <nav>
+            <h3 class="text-light" style="float:left;">SES - Technical Proposal</h3>
+            <a  asp-controller="TechProposals" asp-action="Create"> RE Projects</a>
+            <a asp-controller="Proposal" asp-action="Create">  Thermal Projects</a>
+            
+        </nav>
+        
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - Proposal_Form - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

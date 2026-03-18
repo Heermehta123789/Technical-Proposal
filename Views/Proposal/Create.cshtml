@@ -1,0 +1,839 @@
+﻿@model Proposal_Form.Models.ProposalValue
+
+@{
+    ViewData["Title"] = "Technical Proposal";
+}
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap');
+
+    :root {
+        --navy: #0f1f3d;
+        --navy-mid: #1a3260;
+        --blue: #1e4fa0;
+        --blue-soft: #3b72cc;
+        --gold: #c9a84c;
+        --gold-lt: #e8c96a;
+        --bg: #eef2f9;
+        --surface: #ffffff;
+        --border: #d5ddef;
+        --border-lt: #e8edf8;
+        --text: #0f1f3d;
+        --muted: #6b7a99;
+        --cat-bg: #D9E1F2;
+        --cat-text: #1F3864;
+        --yes-bg: #e8f0fe;
+        --yes-text: #1F3864;
+        --yes-border: #3b72cc;
+        --no-bg: #fde8e8;
+        --no-text: #c53030;
+        --no-border: #e53e3e;
+        --radius: 7px;
+        --shadow: 0 4px 24px rgba(15,31,61,0.09);
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'IBM Plex Sans', sans-serif;
+        background: var(--bg);
+        background-image: radial-gradient(ellipse 70% 40% at 80% 0%, rgba(30,79,160,.07) 0%, transparent 60%), radial-gradient(ellipse 50% 30% at 10% 100%, rgba(201,168,76,.05) 0%, transparent 50%);
+        color: var(--text);
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .tp-wrap {
+        max-width: 1080px;
+        margin: 44px auto 64px;
+        padding: 0 16px;
+    }
+
+    .tp-header {
+        background: var(--navy);
+        border-radius: 10px 10px 0 0;
+        padding: 36px 48px 28px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .tp-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--gold-lt) 50%, var(--gold) 100%);
+        }
+
+        .tp-header::after {
+            content: '';
+            position: absolute;
+            right: -80px;
+            top: -80px;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(30,79,160,.22) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .tp-header h2 {
+            font-family: 'IBM Plex Serif', serif;
+            font-size: 1.85rem;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: .05em;
+            margin: 0 0 4px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tp-header p {
+            font-size: .7rem;
+            color: rgba(255,255,255,.4);
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+    .tp-toolbar {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border-lt);
+        padding: 12px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
+    .btn-generate {
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-size: .78rem;
+        font-weight: 600;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        background: var(--navy);
+        border: 2px solid var(--gold);
+        color: #fff;
+        padding: 9px 28px;
+        border-radius: var(--radius);
+        box-shadow: 0 3px 12px rgba(15,31,61,.22);
+        cursor: pointer;
+        transition: all .18s ease;
+    }
+
+        .btn-generate:hover {
+            background: var(--navy-mid);
+            border-color: var(--gold-lt);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(15,31,61,.3);
+        }
+
+        .btn-generate:active {
+            transform: translateY(0);
+        }
+
+    .tp-alert {
+        background: var(--no-bg);
+        border: 1px solid #fca5a5;
+        border-left: 4px solid var(--no-border);
+        color: var(--no-text);
+        border-radius: var(--radius);
+        font-size: .82rem;
+        font-weight: 500;
+        padding: 12px 20px;
+        margin: 14px 32px 0;
+    }
+
+    .tp-tabs {
+        display: flex;
+        background: var(--surface);
+        border-bottom: 2px solid var(--border);
+        padding: 0 24px;
+        gap: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+        list-style: none;
+        margin: 0;
+        padding-left: 24px;
+    }
+
+        .tp-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tp-tabs li {
+            list-style: none;
+        }
+
+        .tp-tabs button {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: .78rem;
+            font-weight: 500;
+            color: var(--muted);
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            padding: 15px 22px 13px;
+            border-radius: 0;
+            cursor: pointer;
+            white-space: nowrap;
+            letter-spacing: .02em;
+            transition: color .15s, border-color .15s;
+        }
+
+            .tp-tabs button:hover {
+                color: var(--blue);
+            }
+
+            .tp-tabs button.is-active {
+                color: var(--navy);
+                border-bottom-color: var(--gold);
+                font-weight: 600;
+            }
+
+
+
+    .tp-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: none;
+        border-radius: 0 0 10px 10px;
+        box-shadow: var(--shadow);
+    }
+
+        .tp-card::after {
+            content: 'TECHNICAL PROPOSAL  ·  CONFIDENTIAL';
+            display: block;
+            font-size: .58rem;
+            letter-spacing: .18em;
+            color: var(--muted);
+            text-align: center;
+            padding: 12px 24px;
+            border-top: 1px solid var(--border-lt);
+            background: var(--bg);
+            border-radius: 0 0 10px 10px;
+        }
+
+    .tp-section {
+        animation: fadeUp .2s ease both;
+    }
+
+        .tp-section.d-none {
+            display: none;
+        }
+
+    @@keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(5px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .tp-section > .sec-title {
+        font-family: 'IBM Plex Serif', serif;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--navy);
+        padding: 24px 32px 18px;
+        margin: 0;
+        border-bottom: 1px solid var(--border-lt);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        letter-spacing: .01em;
+    }
+
+        .tp-section > .sec-title::before {
+            content: '';
+            display: inline-block;
+            width: 3px;
+            height: 18px;
+            background: linear-gradient(to bottom, var(--gold), var(--blue-soft));
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 32px;
+        padding: 28px 32px 36px;
+    }
+
+        .details-grid .full-row {
+            grid-column: 1 / -1;
+        }
+
+    .form-group label {
+        display: block;
+        font-size: .68rem;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 7px;
+    }
+
+    .form-control {
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-size: .88rem;
+        background: var(--bg);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text);
+        padding: 10px 14px;
+        width: 100%;
+        transition: border-color .15s, box-shadow .15s;
+    }
+
+        .form-control:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(30,79,160,.11);
+            outline: none;
+            background: #fff;
+        }
+
+        .form-control::placeholder {
+            color: #b0b8cc;
+        }
+
+    span.field-error {
+        display: block;
+        font-size: .71rem;
+        color: var(--no-text);
+        margin-top: 4px;
+    }
+
+    .tp-table-wrap {
+        padding: 22px 32px 32px;
+    }
+
+    .tp-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(15,31,61,.06);
+        table-layout: fixed;
+    }
+
+        .tp-table thead tr {
+            background: var(--navy);
+        }
+
+        .tp-table thead th {
+            font-size: .66rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.55);
+            padding: 13px 18px;
+            border: none;
+        }
+
+        .tp-table tbody tr {
+            border-bottom: 1px solid var(--border-lt);
+            transition: background .12s;
+        }
+
+            .tp-table tbody tr:last-child {
+                border-bottom: none;
+            }
+
+            .tp-table tbody tr:hover:not(.cat-row):not(.subitem-off) {
+                background: #f4f7fd;
+            }
+
+        .tp-table td {
+            font-size: .84rem;
+            padding: 11px 18px;
+            border: none;
+            color: var(--text);
+            line-height: 1.55;
+            vertical-align: middle;
+            background: transparent;
+        }
+
+    .cat-row td {
+        background-color: var(--cat-bg) !important;
+        color: var(--cat-text) !important;
+        font-size: .7rem;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        padding: 9px 18px !important;
+        border-top: 1.5px solid #b8c8e0 !important;
+        border-bottom: 1.5px solid #b8c8e0 !important;
+    }
+
+    tr.subitem-off td {
+        background: #f6f8fb !important;
+        color: #b8c0d0 !important;
+        opacity: .5;
+    }
+
+    tr.subitem-off select {
+        pointer-events: none;
+    }
+
+    td.desc-yes {
+        background: var(--yes-bg) !important;
+        color: var(--yes-text) !important;
+        border-left: 3px solid var(--yes-border) !important;
+        font-weight: 500 !important;
+    }
+
+    td.desc-no {
+        background: var(--no-bg) !important;
+        color: var(--no-text) !important;
+        border-left: 3px solid var(--no-border) !important;
+        font-weight: 500 !important;
+    }
+
+    .sel-col {
+        width: 160px;
+        text-align: center;
+    }
+
+    .uniform-select {
+        width: 140px;
+        margin: auto;
+        display: block;
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-size: .8rem;
+        font-weight: 500;
+        padding: 7px 30px 7px 12px;
+        border-radius: var(--radius);
+        border: 1.5px solid var(--border);
+        background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b7a99'/%3E%3C/svg%3E") no-repeat right 10px center;
+        -webkit-appearance: none;
+        appearance: none;
+        color: var(--text);
+        cursor: pointer;
+        outline: none;
+        box-shadow: 0 1px 4px rgba(15,31,61,.07);
+        transition: border-color .15s, box-shadow .15s;
+    }
+
+        .uniform-select:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(30,79,160,.11);
+        }
+
+        .uniform-select:hover {
+            border-color: var(--blue-soft);
+        }
+
+    .tp-table .sr-col {
+        width: 80px;
+        text-align: center;
+        font-size: .72rem;
+        font-weight: 600;
+        color: var(--muted);
+    }
+
+    .empty-msg {
+        padding: 30px 32px;
+        font-size: .83rem;
+        color: var(--muted);
+    }
+
+    .extra-consid-wrap {
+        margin: 0 32px 28px;
+        border: 1.5px dashed var(--border);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+        background: #f8faff;
+    }
+
+        .extra-consid-wrap label {
+            display: block;
+            font-size: .68rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .extra-consid-wrap textarea {
+            width: 100%;
+            min-height: 90px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: .85rem;
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text);
+            padding: 10px 14px;
+            resize: vertical;
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+            .extra-consid-wrap textarea:focus {
+                border-color: var(--blue);
+                box-shadow: 0 0 0 3px rgba(30,79,160,.11);
+                outline: none;
+            }
+
+            .extra-consid-wrap textarea::placeholder {
+                color: #b0b8cc;
+            }
+
+    .extra-consid-hint {
+        font-size: .7rem;
+        color: var(--muted);
+        margin-top: 6px;
+    }
+</style>
+
+<div class="tp-wrap">
+    <form asp-controller="Proposal" asp-action="GenerateProposal" method="post">
+        @Html.AntiForgeryToken()
+
+        <!-- ══ HEADER ══════════════════════════════════════════════════════════ -->
+        <div class="tp-header">
+            <h2>TECHNICAL PROPOSAL</h2>
+            <p>Thermal Projects</p>
+        </div>
+
+        <!-- ══ TOOLBAR ═════════════════════════════════════════════════════════ -->
+        <div class="tp-toolbar">
+            <button type="submit" class="btn-generate">⬇ Generate Proposal</button>
+        </div>
+
+        @if (ViewData.ModelState.ContainsKey("FormError"))
+        {
+            <div id="formError" class="tp-alert">
+                @ViewData.ModelState["FormError"].Errors.First().ErrorMessage
+            </div>
+        }
+
+        <!-- ══ NAV TABS ════════════════════════════════════════════════════════ -->
+        <ul class="tp-tabs">
+            <li><button type="button" class="is-active" onclick="showTab('details',    this)">Details</button></li>
+            <li><button type="button" onclick="showTab('consid',     this)">Considerations</button></li>
+            <li><button type="button" onclick="showTab('exclusions', this)">Exclusions</button></li>
+            <li><button type="button" onclick="showTab('softwares',  this)">Softwares</button></li>
+        </ul>
+
+        <div class="tp-card">
+
+            <!-- ══ DETAILS ═══════════════════════════════════════════════════ -->
+            <div id="details" class="tp-section">
+                <h4 class="sec-title">Details</h4>
+                <div class="details-grid">
+
+                    <!-- FIXED: ClientName bound to ClientName -->
+                    <div class="form-group full-row">
+                        <label asp-for="ClientName"></label>
+                        <input asp-for="ClientName" id="ClientName" class="form-control"
+                               placeholder="e.g. Tata Power Ltd." oninput="updateNavSummary()" />
+                        <span asp-validation-for="ClientName" class="field-error"></span>
+                    </div>
+
+                    <!-- FIXED: ConsultantName = Capacity MW -->
+                    <div class="form-group">
+                        <label asp-for="ConsultantName"></label>
+                        <input asp-for="ConsultantName" id="ConsultantName" class="form-control"
+                               placeholder="e.g. 100" oninput="updateNavSummary()" />
+                        <span asp-validation-for="ConsultantName" class="field-error"></span>
+                    </div>
+
+                    <!-- FIXED: Location = State -->
+                    <div class="form-group">
+                        <label asp-for="Location"></label>
+                        <input asp-for="Location" id="Location" class="form-control"
+                               placeholder="e.g. Maharashtra" oninput="updateNavSummary()" />
+                        <span asp-validation-for="Location" class="field-error"></span>
+                    </div>
+
+                    <!-- FIXED: Date with onchange for nav summary -->
+                    <div class="form-group">
+                        <label asp-for="Date"></label>
+                        <input asp-for="Date" id="Date" type="date" class="form-control"
+                               onchange="updateNavSummary()" />
+                        <span asp-validation-for="Date" class="field-error"></span>
+                    </div>
+
+                </div>
+            </div><!-- /details -->
+            <!-- ══ CONSIDERATIONS ════════════════════════════════════════════ -->
+            <div id="consid" class="tp-section d-none">
+                <h4 class="sec-title">Considerations</h4>
+                <div class="tp-table-wrap">
+                    @if (Model.Considerations != null && Model.Considerations.Any())
+                    {
+                        <table class="tp-table">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th class="sel-col">Select</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    string lastCat = null;
+                                }
+                                @for (int i = 0; i < Model.Considerations.Count; i++)
+                                {
+                                    var item = Model.Considerations[i];
+                                    @if (!string.IsNullOrWhiteSpace(item.Category) && item.Category != lastCat)
+                                    {
+                                        lastCat = item.Category;
+                                        string catKey = item.Category;
+                                        string catVal = (Model.CategorySelections != null &&
+                                        Model.CategorySelections.ContainsKey(catKey))
+                                        ? Model.CategorySelections[catKey] : "Yes";
+                                        <tr class="cat-row" data-category="@catKey">
+                                            <td>@catKey</td>
+                                            <td class="sel-col">
+                                                <input type="hidden" name="CategorySelections[@catKey]"
+                                                       class="cat-hidden" value="@catVal" />
+                                                <select class="uniform-select cat-master"
+                                                        data-category="@catKey"
+                                                        onchange="onCatChange(this)">
+                                                    @if (catVal == "Yes")
+                                                    {
+                                                        <option value="Yes" selected="selected">Yes</option>
+                                                        <option value="No">No</option>
+                                                    }
+                                                    else
+                                                    {
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="No" selected="selected">No</option>
+                                                    }
+                                                </select>
+                                            </td>
+                                        </tr>
+                                    }
+                                    <tr class="subitem-row" data-category="@item.Category">
+                                        <td>
+                                            @item.Text
+                                            <input type="hidden" asp-for="Considerations[i].Text" />
+                                            <input type="hidden" asp-for="Considerations[i].Category" />
+                                            <input type="hidden" asp-for="Considerations[i].Style" />
+                                        </td>
+                                        <td class="sel-col">
+                                            <select asp-for="Considerations[i].Selected"
+                                                    class="uniform-select subitem-sel">
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p class="empty-msg">No Considerations Loaded</p>
+                    }
+                </div>
+                <div class="extra-consid-wrap">
+                    <label for="ExtraConsiderations">Additional Job-Specific Considerations</label>
+                    <textarea id="ExtraConsiderations" name="ExtraConsiderations"
+                              placeholder="Enter any additional job-specific considerations here (one per line)...">@Model.ExtraConsiderations</textarea>
+                    <p class="extra-consid-hint">
+                        These will be appended at the end of the Considerations section in the generated document.
+                    </p>
+                </div>
+            </div><!-- /consid -->
+            <!-- ══ EXCLUSIONS ════════════════════════════════════════════════ -->
+            <div id="exclusions" class="tp-section d-none">
+                <h4 class="sec-title">Exclusions</h4>
+                <div class="tp-table-wrap">
+                    @if (Model.Exclusions != null && Model.Exclusions.Any())
+                    {
+                        <table class="tp-table">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th class="sel-col">Select</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.Exclusions.Count; i++)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Model.Exclusions[i].Text
+                                            <input type="hidden" asp-for="Exclusions[i].Text" />
+                                            <input type="hidden" asp-for="Exclusions[i].Style" />
+                                        </td>
+                                        <td class="sel-col">
+                                            <select asp-for="Exclusions[i].Selected" class="uniform-select">
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p class="empty-msg">No Exclusions loaded from template.</p>
+                    }
+                </div>
+                <!-- ADDED: Extra job-specific exclusions box -->
+                <div class="extra-consid-wrap">
+                    <label for="ExtraExclusions">Additional Job-Specific Exclusions</label>
+                    <textarea id="ExtraExclusions" name="ExtraExclusions"
+                              placeholder="Enter any additional job-specific exclusions here (one per line)...">@Model.ExtraExclusions</textarea>
+                    <p class="extra-consid-hint">
+                        These will be appended at the end of the Exclusions section in the generated document.
+                    </p>
+                </div>
+            </div><!-- /exclusions -->
+            <!-- ══ SOFTWARES ═════════════════════════════════════════════════ -->
+            <div id="softwares" class="tp-section d-none">
+                <h4 class="sec-title">Softwares</h4>
+                <div class="tp-table-wrap">
+                    @if (Model.Softwares != null && Model.Softwares.Any())
+                    {
+                        <table class="tp-table">
+                            <thead>
+                                <tr>
+                                    <th class="sr-col">Sr. No.</th>
+                                    <th>Particular</th>
+                                    <th>Software</th>
+                                    <th class="sel-col">Include?</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.Softwares.Count; i++)
+                                {
+                                    <tr>
+                                        <td class="sr-col">@(i + 1)</td>
+                                        <td>
+                                            @Model.Softwares[i].Particular
+                                            <input type="hidden" asp-for="Softwares[i].Particular" />
+                                        </td>
+                                        <td>
+                                            @Model.Softwares[i].Software
+                                            <input type="hidden" asp-for="Softwares[i].Software" />
+                                        </td>
+                                        <input type="hidden" asp-for="Softwares[i].SrNo" />
+                                        <td class="sel-col">
+                                            <select asp-for="Softwares[i].Selected" class="uniform-select">
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p class="empty-msg">No Softwares loaded from template.</p>
+                    }
+                </div>
+            </div><!-- /softwares -->
+
+        </div><!-- /tp-card -->
+    </form>
+</div>
+
+<script>
+    // ── Tab switching ──────────────────────────────────────────────────────────
+    function showTab(id, btn) {
+        document.querySelectorAll('.tp-section').forEach(s => s.classList.add('d-none'));
+        document.querySelectorAll('.tp-tabs button').forEach(b => b.classList.remove('is-active'));
+        document.getElementById(id).classList.remove('d-none');
+        btn.classList.add('is-active');
+    }
+
+    // ── Category master dropdown ───────────────────────────────────────────────
+    function onCatChange(sel) {
+        var cat  = sel.dataset.category;
+        var isNo = sel.value === 'No';
+        var hidden = sel.closest('tr').querySelector('.cat-hidden');
+        if (hidden) hidden.value = sel.value;
+        document.querySelectorAll('.subitem-row[data-category="' + CSS.escape(cat) + '"]')
+            .forEach(function(row) {
+                var sub = row.querySelector('.subitem-sel');
+                if (isNo) {
+                    row.classList.add('subitem-off');
+                    if (sub) { sub.value = 'No'; sub.disabled = true; }
+                } else {
+                    row.classList.remove('subitem-off');
+                    if (sub) { sub.value = 'Yes'; sub.disabled = false; }
+                }
+                if (sub) colorDescCell(sub);
+            });
+    }
+
+    function colorDescCell(sel) {
+        var row = sel.closest('tr');
+        if (!row) return;
+        var cell = row.querySelector('td:first-child');
+        if (!cell) return;
+        cell.classList.toggle('desc-yes', sel.value === 'Yes');
+        cell.classList.toggle('desc-no',  sel.value === 'No');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+
+        // Init category states
+        document.querySelectorAll('.cat-master').forEach(function(sel) {
+            onCatChange(sel);
+            colorDescCell(sel);
+        });
+        document.querySelectorAll('select').forEach(colorDescCell);
+
+        document.addEventListener('change', function(e) {
+            if (e.target.tagName === 'SELECT') colorDescCell(e.target);
+        });
+
+        // Show errors on details tab
+        var hasErrors = document.querySelectorAll('.field-validation-error, #formError').length > 0;
+        if (hasErrors) showTab('details', document.querySelector('.tp-tabs button'));
+
+        // Hide error when all fields filled
+        ['ClientName','ConsultantName','Location','Date'].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) {
+                var hide = function() {
+                    var filled = ['ClientName','ConsultantName','Location','Date']
+                        .every(function(k) { var e = document.getElementById(k); return e && e.value.trim(); });
+                    if (filled) {
+                        var err = document.getElementById('formError');
+                        if (err) err.style.display = 'none';
+                    }
+                };
+                el.addEventListener('input',  hide);
+                el.addEventListener('change', hide);
+            }
+        });
+
+        // Re-enable disabled selects before submit
+        document.querySelector('form').addEventListener('submit', function() {
+            document.querySelectorAll('.subitem-sel').forEach(function(s) { s.disabled = false; });
+        });
+    });
+</script>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

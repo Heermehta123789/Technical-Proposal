@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<style>
+    .btn_CSS {
+        display: inline-block;
+        outline: 0;
+        border: 0;
+        cursor: pointer;
+        background-color: #0f1f3d;
+        border-radius: 4px;
+        padding: 8px 16px;
+        font-size: 16px;
+        border-bottom: 2px solid #c9a84c;
+        font-weight: 700;
+        color: white;
+        line-height: 26px;
+       
+    }
+
+</style>
+
+
+<div class="text-center">
+  
+
+    <!-- ===== TOP RIGHT GENERATE BUTTON ===== -->
+    <div class="alert">
+        <a class="btn_CSS" asp-controller="TechProposals" asp-action="Create">
+            Technical Proposal - RE Projects
+        </a>
+    </div>
+    <div>
+        <a class="btn_CSS " asp-controller="Proposal" asp-action="Create">
+            Technical Proposal - Thermal Projects
+        </a>
+    </div>
+</div>
